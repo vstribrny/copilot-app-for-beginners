@@ -9,13 +9,32 @@ const defaultFilters: BookFiltersState = {
 };
 
 describe("filterBooks", () => {
-  it("matches title and author searches without depending on letter case", () => {
-    const results = filterBooks(books, {
+  it("returns the same title results for uppercase and lowercase searches", () => {
+    const lowercaseResults = filterBooks(books, {
       ...defaultFilters,
       searchTerm: "hobbit"
     });
+    const uppercaseResults = filterBooks(books, {
+      ...defaultFilters,
+      searchTerm: "HOBBIT"
+    });
 
-    expect(results.map((book) => book.title)).toEqual(["The Hobbit"]);
+    expect(lowercaseResults).toEqual(uppercaseResults);
+    expect(lowercaseResults.map((book) => book.title)).toEqual(["The Hobbit"]);
+  });
+
+  it("matches author searches without depending on letter case", () => {
+    const lowercaseResults = filterBooks(books, {
+      ...defaultFilters,
+      searchTerm: "tolkien"
+    });
+    const uppercaseResults = filterBooks(books, {
+      ...defaultFilters,
+      searchTerm: "TOLKIEN"
+    });
+
+    expect(lowercaseResults).toEqual(uppercaseResults);
+    expect(lowercaseResults.map((book) => book.title)).toEqual(["The Hobbit"]);
   });
 
   it("filters by genre and reading status together", () => {
