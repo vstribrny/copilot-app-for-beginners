@@ -156,8 +156,8 @@ select {
 
 .book-card {
   display: grid;
-  gap: 14px;
-  padding: 22px;
+  gap: 16px;
+  padding: 24px;
   border-radius: 24px;
 }
 
@@ -165,24 +165,32 @@ select {
   display: flex;
   align-items: start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+}
+
+.book-card__header > div {
+  min-width: 0;
 }
 
 .book-card h2 {
   margin: 0;
   color: #111827;
   font-size: 1.3rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .book-card__author {
   margin: 0;
   color: #4b5563;
+  line-height: 1.5;
 }
 
 .book-card__favorite {
   display: inline-grid;
   width: 32px;
   height: 32px;
+  flex: 0 0 32px;
   place-items: center;
   border-radius: 999px;
   color: #92400e;
@@ -192,9 +200,8 @@ select {
 .book-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
 }
 
 .status {
@@ -202,6 +209,7 @@ select {
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .status--read {
@@ -245,7 +253,7 @@ select {
 
 @media (max-width: 560px) {
   .app-shell {
-    width: min(100% - 20px, 1120px);
+    width: min(1120px, calc(100% - 20px));
     padding: 20px 0;
   }
 
@@ -253,6 +261,19 @@ select {
   .filters,
   .book-card {
     border-radius: 18px;
+  }
+
+  .book-card {
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .book-card__header {
+    gap: 10px;
+  }
+
+  .book-card__meta {
+    gap: 10px;
   }
 
   .hero {
